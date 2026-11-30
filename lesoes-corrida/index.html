@@ -88,6 +88,7 @@ footer div{max-width:1040px;margin:0 auto;padding:24px 20px 110px;display:flex;f
 .sb:hover{filter:brightness(1.1)}
 .sharebox{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:22px 24px;margin:44px 0 0}
 .sharebox p{margin:0;color:var(--soft)}
+.prog{position:fixed;top:0;left:0;right:0;height:3px;z-index:60}.prog i{display:block;height:100%;width:0;background:#FF6A13}
 </style>
 </head>
 <body>
@@ -225,6 +226,14 @@ document.addEventListener('click', function (e) {
   if (!a) return;
   try { navigator.sendBeacon('/c/' + a.getAttribute('data-track')); } catch (err) {}
 }, true);
+</script>
+<div class="prog" aria-hidden="true"><i></i></div>
+<script>
+(function () {
+  var b = document.querySelector('.prog i'); if (!b) return;
+  function f() { var d = document.documentElement, m = d.scrollHeight - d.clientHeight; b.style.width = (m > 0 ? Math.min(100, d.scrollTop / m * 100) : 0) + '%'; }
+  addEventListener('scroll', f, { passive: true }); addEventListener('resize', f); f();
+})();
 </script>
 </body>
 </html>

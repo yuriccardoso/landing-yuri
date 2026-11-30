@@ -20,6 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&amp;family=Figtree:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap">
+<script>document.documentElement.classList.add("js")</script>
 <style>
 body{margin:0;background:#0B0B0D}
 a{color:inherit}
@@ -34,19 +35,19 @@ details[open] .plus{transform:rotate(45deg)}
 .wa-fixo{position:fixed;right:16px;bottom:max(16px,env(safe-area-inset-bottom));z-index:50;display:inline-flex;align-items:center;gap:10px;min-height:56px;box-sizing:border-box;padding:0 22px 0 18px;border-radius:32px;background:#25D366;color:#06150C;font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:17px;text-decoration:none;box-shadow:0 6px 24px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.12)}
 .wa-fixo:hover{background:#3BE57A}
 @media (max-width:560px){.wa-fixo{left:16px;right:16px;justify-content:center}}
+
+/* design v2 */
+@media (max-width:560px){.hero-photo{max-width:290px!important}.hero-photo img{aspect-ratio:1/1!important}}
+h2{font-size:clamp(34px,5.8vw,60px)!important;line-height:1.02!important;letter-spacing:-.01em}
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease}
+.js .rv.in{opacity:1;transform:none}
+@keyframes waPulse{0%{box-shadow:0 6px 24px rgba(0,0,0,.45),0 0 0 0 rgba(37,211,102,.55)}100%{box-shadow:0 6px 24px rgba(0,0,0,.45),0 0 0 16px rgba(37,211,102,0)}}
+.wa-fixo{animation:waPulse 1.8s ease-out 1.5s 2}
+@media (prefers-reduced-motion: reduce){.js .rv{opacity:1;transform:none;transition:none}.wa-fixo{animation:none}}
 </style>
 </head>
 <body>
 <div style="width: 100%; background: #0B0B0D; color: #F4F4F5; font-family: 'Figtree', system-ui, sans-serif; font-size: 17px; line-height: 1.55">
-
-<!-- AVISO DO EVENTO -->
-<div data-evento style="display: contents">
-<a href="#recovery-day" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 14px; min-height: 44px; box-sizing: border-box; padding: 8px 16px; background: #FF6A13; color: #0B0B0D; text-decoration: none; font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 15px; text-align: center" data-track="barra-recovery">
-<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.1em">07/NOV</span>
-<span>Recovery Day, véspera da meia maratona de Belém</span>
-<span style="text-decoration: underline; text-underline-offset: 3px">Saiba mais →</span>
-</a>
-</div>
 
 <!-- HERO -->
 <header style="background-color: #0B0B0D; background-image: radial-gradient(60% 55% at 85% 0%, rgba(255,106,19,0.26), transparent 70%), linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px); background-size: auto, 44px 44px, 44px 44px; border-bottom: 1px solid #2A2A2F">
@@ -70,11 +71,17 @@ Fisioterapia músculo-esquelética · Quiropraxia · Belém
 </div>
 </div>
 
-<div style="flex: 1 1 330px; min-width: 0; box-sizing: border-box; background: rgba(21,21,24,0.92); border: 1px solid #2A2A2F; border-radius: 6px; padding: 26px; display: flex; flex-direction: column; gap: 20px; box-shadow: 0 0 60px rgba(255,106,19,0.18)">
+<div class="hero-photo" style="flex: 0 1 380px; min-width: 0; width: 100%; max-width: 380px; margin: 0 auto; position: relative">
+<div style="position: absolute; inset: 16px -16px -16px 16px; border: 2px solid #FF6A13; border-radius: 6px" aria-hidden="true"></div>
+<img src="/foto-yuri.jpg" width="800" height="800" fetchpriority="high" alt="Yuri Cardoso, fisioterapeuta, sorrindo, de camiseta preta" style="position: relative; display: block; width: 100%; aspect-ratio: 1 / 1.08; object-fit: cover; object-position: 50% 15%; border-radius: 6px; border: 1px solid #2A2A2F; background: #151518">
+<div style="position: absolute; left: 12px; bottom: 12px; right: 12px; display: flex; flex-wrap: wrap; gap: 8px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: #F4F4F5; background: rgba(11,11,13,0.82); border: 1px solid #2A2A2F; border-radius: 3px; padding: 6px 10px">CREFITO 260658.1.F</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: #F4F4F5; background: rgba(11,11,13,0.82); border: 1px solid #2A2A2F; border-radius: 3px; padding: 6px 10px">BEL&Eacute;M, PA</span></div>
+</div>
+</div>
+<div style="width: 100%; min-width: 0; box-sizing: border-box; background: rgba(21,21,24,0.92); border: 1px solid #2A2A2F; border-radius: 6px; padding: 26px; display: flex; flex-direction: column; gap: 20px; box-shadow: none">
 <div style="display: flex; justify-content: space-between; gap: 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #FF8F3A">
 <span>Objetivo</span><span>Voltar ao treino</span>
 </div>
-<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 16px">
+<ul style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 20px 28px">
 <li style="display: flex; gap: 14px; align-items: flex-start">
 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3DDC97" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 2px"><path d="M5 12l5 5 9-10"></path></svg>
 <span style="min-width: 0"><strong style="display: block; font-family: 'Chakra Petch', sans-serif; font-size: 18px">Entender o que aconteceu</strong><span style="color: #A1A1AA; font-size: 15px">Avaliação individual do seu caso e do seu movimento.</span></span>
@@ -94,63 +101,36 @@ Fisioterapia músculo-esquelética · Quiropraxia · Belém
 </ul>
 </div>
 </div>
-</div>
 </header>
 
-<!-- EVENTO: RECOVERY DAY -->
-<div data-evento style="display: contents">
-<section id="recovery-day" style="max-width: 1120px; margin: 0 auto; box-sizing: border-box; padding: 56px 20px 0">
-<div style="background-color: #151518; background-image: radial-gradient(60% 120% at 0% 0%, rgba(255,106,19,0.2), transparent 70%); border: 2px solid #FF6A13; border-radius: 6px; padding: clamp(24px, 5vw, 48px); display: flex; flex-wrap: wrap; align-items: center; gap: 28px 48px; box-shadow: 0 0 60px rgba(255,106,19,0.18)">
-<div style="flex: none; display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 120px; box-sizing: border-box; padding: 18px 22px; border: 1px solid #2A2A2F; border-radius: 6px; background: #0B0B0D">
-<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.16em; color: #FF8F3A">SÁBADO</span>
-<span style="font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 72px; line-height: 1; color: #FF6A13; text-shadow: 0 0 28px rgba(255,106,19,0.55)">07</span>
-<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.16em; color: #F4F4F5">NOVEMBRO</span>
-</div>
-<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
-<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: #FF8F3A">// Evento especial · véspera da meia maratona de Belém</div>
-<h2 style="margin: 0; font-family: 'Chakra Petch', 'Figtree', sans-serif; font-weight: 700; font-size: clamp(36px, 6vw, 60px); line-height: 1.02; text-wrap: balance">Recovery Day</h2>
-<p style="margin: 0; max-width: 580px; font-size: 19px; color: #D4D4D8">Vai correr a meia maratona? Chegue à largada com o corpo cuidado. Reserve o seu horário pelo WhatsApp da clínica.</p>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding-top: 6px">
-<a href="https://wa.me/5591992759158?text=Ol%C3%A1!%20Vim%20pelo%20Instagram%20do%20Yuri%20e%20quero%20saber%20do%20Recovery%20Day%20do%20dia%207%20de%20novembro." style="display: inline-flex; align-items: center; justify-content: center; min-height: 56px; box-sizing: border-box; padding: 0 30px; background: #FF6A13; color: #0B0B0D; font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 18px; letter-spacing: 0.02em; text-decoration: none; clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px)" data-track="recovery-whatsapp">RESERVAR NO WHATSAPP DA CLÍNICA</a>
-<span style="color: #A1A1AA; font-size: 15px">WhatsApp da clínica: (91) 99275-9158</span>
-</div>
-</div>
-</div>
-</section>
-</div>
-
 <!-- SPECS -->
-<section style="background: #101013; border-bottom: 1px solid #2A2A2F">
+<section class="rv" style="background: #101013; border-bottom: 1px solid #2A2A2F">
 <div style="max-width: 1120px; margin: 0 auto; box-sizing: border-box; padding: 28px 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 20px 32px">
 <div style="display: flex; flex-direction: column; gap: 2px">
-<span style="font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 30px; color: #FF6A13">Sob medida</span>
+<span style="font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 30px; color: #F4F4F5; border-top: 3px solid #FF6A13; padding-top: 12px">Sob medida</span>
 <span style="color: #A1A1AA; font-size: 15px">plano montado depois da sua avaliação</span>
 </div>
 <div style="display: flex; flex-direction: column; gap: 2px">
-<span style="font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 30px; color: #FF6A13">Hora marcada</span>
+<span style="font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 30px; color: #F4F4F5; border-top: 3px solid #FF6A13; padding-top: 12px">Hora marcada</span>
 <span style="color: #A1A1AA; font-size: 15px">atendimento sempre agendado</span>
 </div>
 <div style="display: flex; flex-direction: column; gap: 2px">
-<span style="font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 30px; color: #FF6A13">CREFITO</span>
+<span style="font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 30px; color: #F4F4F5; border-top: 3px solid #FF6A13; padding-top: 12px">CREFITO</span>
 <span style="color: #A1A1AA; font-size: 15px">260658.1.F · fisioterapeuta registrado</span>
 </div>
 <div style="display: flex; flex-direction: column; gap: 2px">
-<span style="font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 30px; color: #FF6A13">Belém, PA</span>
+<span style="font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 30px; color: #F4F4F5; border-top: 3px solid #FF6A13; padding-top: 12px">Belém, PA</span>
 <span style="color: #A1A1AA; font-size: 15px">Athletica Life &amp; Sports</span>
 </div>
 </div>
 </section>
 
 <!-- MODOS -->
-<section id="sobre" style="max-width: 1120px; margin: 0 auto; box-sizing: border-box; padding: 88px 20px 24px">
+<section class="rv" id="sobre" style="max-width: 1120px; margin: 0 auto; box-sizing: border-box; padding: 88px 20px 24px">
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 40px 56px">
-<div style="flex: 0 1 400px; min-width: 0; width: 100%; max-width: 400px; margin: 0 auto; position: relative">
-<div style="position: absolute; inset: 16px -16px -16px 16px; border: 2px solid #FF6A13; border-radius: 6px" aria-hidden="true"></div>
-<img src="/foto-yuri.jpg" width="800" height="800" loading="lazy" alt="Yuri Cardoso, fisioterapeuta, sorrindo, de camiseta preta" style="position: relative; display: block; width: 100%; height: auto; border-radius: 6px; border: 1px solid #2A2A2F; background: #151518">
-</div>
-<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<div style="flex: 1 1 380px; max-width: 780px; min-width: 0; display: flex; flex-direction: column; gap: 18px; border-left: 4px solid #FF6A13; padding-left: clamp(18px, 4vw, 34px)">
 <div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: #FF8F3A">// Quem cuida de voc&ecirc;</div>
-<h2 style="margin: 0; font-family: 'Chakra Petch', 'Figtree', sans-serif; font-weight: 700; font-size: clamp(30px, 4.8vw, 46px); line-height: 1.05; text-wrap: balance">Prazer, eu sou o <span style="color: #FF6A13; text-shadow: 0 0 28px rgba(255,106,19,0.55)">Yuri.</span></h2>
+<h2 style="margin: 0; font-family: 'Chakra Petch', 'Figtree', sans-serif; font-weight: 700; font-size: clamp(30px, 4.8vw, 46px); line-height: 1.05; text-wrap: balance">Prazer, eu sou o <span style="color: #FF6A13">Yuri.</span></h2>
 <p style="margin: 0; color: #D4D4D8; font-size: 19px">Sou fisioterapeuta e atendo com foco em fisioterapia m&uacute;sculo-esquel&eacute;tica e quiropraxia, em Bel&eacute;m.</p>
 <p style="margin: 0; color: #A1A1AA">Antes de propor qualquer coisa, eu olho para o seu caso, o seu esporte e a sua rotina, e te explico o que est&aacute; acontecendo. O plano &eacute; feito para o seu objetivo: voltar a treinar, correr, trabalhar e se mover sem medo.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 10px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: #D4D4D8; border: 1px solid #2A2A2F; border-radius: 3px; padding: 6px 10px">CREFITO 260658.1.F</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: #D4D4D8; border: 1px solid #2A2A2F; border-radius: 3px; padding: 6px 10px">BEL&Eacute;M, PA</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: #D4D4D8; border: 1px solid #2A2A2F; border-radius: 3px; padding: 6px 10px">HORA MARCADA</span></div>
@@ -158,7 +138,7 @@ Fisioterapia músculo-esquelética · Quiropraxia · Belém
 </div>
 </div>
 </section>
-<section id="atendimento" style="max-width: 1120px; margin: 0 auto; box-sizing: border-box; padding: 88px 20px 24px; display: flex; flex-direction: column; gap: 36px">
+<section class="rv" id="atendimento" style="max-width: 1120px; margin: 0 auto; box-sizing: border-box; padding: 88px 20px 24px; display: flex; flex-direction: column; gap: 36px">
 <div style="display: flex; flex-direction: column; gap: 10px; max-width: 720px">
 <div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: #FF8F3A">// Como voc&ecirc; quer ser atendido</div>
 <h2 style="margin: 0; font-family: 'Chakra Petch', 'Figtree', sans-serif; font-weight: 700; font-size: clamp(30px, 4.8vw, 46px); line-height: 1.05; text-wrap: balance">Tr&ecirc;s formas de cuidar de voc&ecirc;. Escolha a que cabe na sua rotina.</h2>
@@ -189,7 +169,7 @@ Fisioterapia músculo-esquelética · Quiropraxia · Belém
 </div>
 <p style="margin: 0; color: #A1A1AA">N&atilde;o sabe qual escolher? <a href="#agendar" data-track="modalidade-duvida" style="color: #FF6A13; font-weight: 600; text-underline-offset: 4px">Me chame no WhatsApp</a> e eu indico a melhor para o seu caso.</p>
 </section>
-<section style="max-width: 1120px; margin: 0 auto; box-sizing: border-box; padding: 88px 20px 24px; display: flex; flex-direction: column; gap: 36px">
+<section class="rv" style="max-width: 1120px; margin: 0 auto; box-sizing: border-box; padding: 88px 20px 24px; display: flex; flex-direction: column; gap: 36px">
 <div style="display: flex; flex-direction: column; gap: 10px; max-width: 680px">
 <div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: #FF8F3A">// Escolha o seu caso</div>
 <h2 style="margin: 0; font-family: 'Chakra Petch', 'Figtree', sans-serif; font-weight: 700; font-size: clamp(30px, 4.8vw, 46px); line-height: 1.05; text-wrap: balance">Cada atleta tem o seu caso. Cada caso, o seu plano.</h2>
@@ -229,7 +209,7 @@ Fisioterapia músculo-esquelética · Quiropraxia · Belém
 </section>
 
 <!-- GLOSSÁRIO -->
-<section style="max-width: 1120px; margin: 0 auto; box-sizing: border-box; padding: 72px 20px 24px; display: flex; flex-direction: column; gap: 36px">
+<section class="rv" style="max-width: 1120px; margin: 0 auto; box-sizing: border-box; padding: 72px 20px 24px; display: flex; flex-direction: column; gap: 36px">
 <div style="display: flex; flex-direction: column; gap: 10px; max-width: 700px">
 <div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: #FF8F3A">// Tutorial</div>
 <h2 style="margin: 0; font-family: 'Chakra Petch', 'Figtree', sans-serif; font-weight: 700; font-size: clamp(30px, 4.8vw, 46px); line-height: 1.05; text-wrap: balance">Quatro termos que você vai ouvir na clínica</h2>
@@ -259,7 +239,7 @@ Fisioterapia músculo-esquelética · Quiropraxia · Belém
 </section>
 
 <!-- FASES -->
-<section style="max-width: 1120px; margin: 0 auto; box-sizing: border-box; padding: 72px 20px 24px; display: flex; flex-direction: column; gap: 32px">
+<section class="rv" style="max-width: 1120px; margin: 0 auto; box-sizing: border-box; padding: 72px 20px 24px; display: flex; flex-direction: column; gap: 32px">
 <div style="display: flex; flex-direction: column; gap: 10px; max-width: 680px">
 <div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: #FF8F3A">// Mapa da jornada</div>
 <h2 style="margin: 0; font-family: 'Chakra Petch', 'Figtree', sans-serif; font-weight: 700; font-size: clamp(30px, 4.8vw, 46px); line-height: 1.05; text-wrap: balance">4 etapas do primeiro dia ao retorno</h2>
@@ -294,7 +274,7 @@ Fisioterapia músculo-esquelética · Quiropraxia · Belém
 </section>
 
 <!-- CURIOSIDADES -->
-<section style="max-width: 1120px; margin: 0 auto; box-sizing: border-box; padding: 88px 20px 24px; display: flex; flex-direction: column; gap: 36px">
+<section class="rv" style="max-width: 1120px; margin: 0 auto; box-sizing: border-box; padding: 88px 20px 24px; display: flex; flex-direction: column; gap: 36px">
 <div style="display: flex; flex-direction: column; gap: 10px; max-width: 680px">
 <div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: #FF8F3A">// Material gratuito</div>
 <h2 style="margin: 0; font-family: 'Chakra Petch', 'Figtree', sans-serif; font-weight: 700; font-size: clamp(30px, 4.8vw, 46px); line-height: 1.05; text-wrap: balance">Você sabia? Seis curiosidades sobre o seu corpo</h2>
@@ -334,7 +314,7 @@ Fisioterapia músculo-esquelética · Quiropraxia · Belém
 </section>
 
 <!-- MITO X FATO -->
-<section style="max-width: 1120px; margin: 0 auto; box-sizing: border-box; padding: 72px 20px 24px; display: flex; flex-direction: column; gap: 32px">
+<section class="rv" style="max-width: 1120px; margin: 0 auto; box-sizing: border-box; padding: 72px 20px 24px; display: flex; flex-direction: column; gap: 32px">
 <div style="display: flex; flex-direction: column; gap: 10px; max-width: 680px">
 <div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: #FF8F3A">// Mito x Fato</div>
 <h2 style="margin: 0; font-family: 'Chakra Petch', 'Figtree', sans-serif; font-weight: 700; font-size: clamp(30px, 4.8vw, 46px); line-height: 1.05; text-wrap: balance">Quatro crenças que atrapalham a sua recuperação</h2>
@@ -384,7 +364,7 @@ Fisioterapia músculo-esquelética · Quiropraxia · Belém
 </section>
 
 <!-- POR QUE COMIGO -->
-<section style="max-width: 1120px; margin: 0 auto; box-sizing: border-box; padding: 88px 20px 24px; display: flex; flex-direction: column; gap: 36px">
+<section class="rv" style="max-width: 1120px; margin: 0 auto; box-sizing: border-box; padding: 88px 20px 24px; display: flex; flex-direction: column; gap: 36px">
 <div style="display: flex; flex-direction: column; gap: 10px; max-width: 680px">
 <div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: #FF8F3A">// Por que cuidar com o Yuri</div>
 <h2 style="margin: 0; font-family: 'Chakra Petch', 'Figtree', sans-serif; font-weight: 700; font-size: clamp(30px, 4.8vw, 46px); line-height: 1.05; text-wrap: balance">O que você leva de cada atendimento</h2>
@@ -410,7 +390,7 @@ Fisioterapia músculo-esquelética · Quiropraxia · Belém
 </section>
 
 <!-- FAQ -->
-<section style="max-width: 860px; margin: 0 auto; box-sizing: border-box; padding: 72px 20px 24px; display: flex; flex-direction: column; gap: 28px">
+<section class="rv" style="max-width: 860px; margin: 0 auto; box-sizing: border-box; padding: 72px 20px 24px; display: flex; flex-direction: column; gap: 28px">
 <div style="display: flex; flex-direction: column; gap: 10px">
 <div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: #FF8F3A">// Perguntas frequentes</div>
 <h2 style="margin: 0; font-family: 'Chakra Petch', 'Figtree', sans-serif; font-weight: 700; font-size: clamp(30px, 4.8vw, 46px); line-height: 1.05; text-wrap: balance">Antes de agendar</h2>
@@ -440,8 +420,8 @@ Fisioterapia músculo-esquelética · Quiropraxia · Belém
 </section>
 
 <!-- INSTAGRAM -->
-<section id="papo-de-fisio" style="max-width: 1120px; margin: 0 auto; box-sizing: border-box; padding: 72px 20px 24px">
-<a href="/papo-de-fisio/" data-track="papo-de-fisio-banner" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 40px; box-sizing: border-box; padding: clamp(26px, 5vw, 48px); background-color: #151518; background-image: radial-gradient(60% 140% at 100% 0%, rgba(255,106,19,0.16), transparent 70%); border: 1px solid #2A2A2F; border-radius: 6px; text-decoration: none; color: inherit; box-shadow: 0 0 60px rgba(255,106,19,0.12)">
+<section class="rv" id="papo-de-fisio" style="max-width: 1120px; margin: 0 auto; box-sizing: border-box; padding: 72px 20px 24px">
+<a href="/papo-de-fisio/" data-track="papo-de-fisio-banner" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 40px; box-sizing: border-box; padding: clamp(26px, 5vw, 48px); background-color: #151518; background-image: radial-gradient(60% 140% at 100% 0%, rgba(255,106,19,0.16), transparent 70%); border: 1px solid #2A2A2F; border-radius: 6px; text-decoration: none; color: inherit; box-shadow: none">
 <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
 <div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: #FF8F3A">// Papo de Fisio &middot; toda ter&ccedil;a</div>
 <div style="font-family: 'Chakra Petch', 'Figtree', sans-serif; font-weight: 700; font-size: clamp(26px, 4.6vw, 42px); line-height: 1.08; text-wrap: balance">Papo de Fisio: dor e lesão explicadas sem enrolação</div>
@@ -450,7 +430,7 @@ Fisioterapia músculo-esquelética · Quiropraxia · Belém
 <span style="display: inline-flex; align-items: center; justify-content: center; min-height: 56px; box-sizing: border-box; padding: 0 30px; background: #FF6A13; color: #0B0B0D; font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 18px; letter-spacing: 0.02em; clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px)">VER OS PAPOS</span>
 </a>
 </section>
-<section id="guias" style="max-width: 1120px; margin: 0 auto; box-sizing: border-box; padding: 72px 20px 24px; display: flex; flex-direction: column; gap: 32px">
+<section class="rv" id="guias" style="max-width: 1120px; margin: 0 auto; box-sizing: border-box; padding: 72px 20px 24px; display: flex; flex-direction: column; gap: 32px">
 <div style="display: flex; flex-direction: column; gap: 10px; max-width: 700px">
 <div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: #FF8F3A">// Material gr&aacute;tis</div>
 <h2 style="margin: 0; font-family: 'Chakra Petch', 'Figtree', sans-serif; font-weight: 700; font-size: clamp(30px, 4.8vw, 46px); line-height: 1.05; text-wrap: balance">Tr&ecirc;s guias para voc&ecirc; entender a sua dor</h2>
@@ -477,8 +457,8 @@ Fisioterapia músculo-esquelética · Quiropraxia · Belém
 </div>
 </div>
 </section>
-<section style="max-width: 1120px; margin: 0 auto; box-sizing: border-box; padding: 72px 20px 24px">
-<div style="background: #151518; border: 1px solid #2A2A2F; border-radius: 6px; padding: clamp(28px, 5vw, 56px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px 40px; box-shadow: 0 0 60px rgba(255,106,19,0.14)">
+<section class="rv" style="max-width: 1120px; margin: 0 auto; box-sizing: border-box; padding: 72px 20px 24px">
+<div style="background: #151518; border: 1px solid #2A2A2F; border-radius: 6px; padding: clamp(28px, 5vw, 56px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px 40px; box-shadow: none">
 <div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
 <div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: #FF8F3A">// Me siga</div>
 <div style="font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: clamp(34px, 6.4vw, 60px); line-height: 1; word-break: break-word">@yuriccardoso</div>
@@ -489,9 +469,9 @@ Fisioterapia músculo-esquelética · Quiropraxia · Belém
 </section>
 
 <!-- CTA FINAL -->
-<section id="agendar" style="margin-top: 72px; background-color: #101013; background-image: radial-gradient(50% 120% at 50% 0%, rgba(255,106,19,0.2), transparent 70%); border-top: 1px solid #2A2A2F">
+<section class="rv" id="agendar" style="margin-top: 72px; background-color: #101013; background-image: radial-gradient(50% 120% at 50% 0%, rgba(255,106,19,0.2), transparent 70%); border-top: 1px solid #2A2A2F">
 <div style="max-width: 1120px; margin: 0 auto; box-sizing: border-box; padding: 88px 20px; display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center">
-<h2 style="margin: 0; max-width: 760px; font-family: 'Chakra Petch', 'Figtree', sans-serif; font-weight: 700; font-size: clamp(34px, 6vw, 62px); line-height: 1.02; text-wrap: balance">Pronto para <span style="color: #FF6A13; text-shadow: 0 0 28px rgba(255,106,19,0.55)">voltar?</span></h2>
+<h2 style="margin: 0; max-width: 760px; font-family: 'Chakra Petch', 'Figtree', sans-serif; font-weight: 700; font-size: clamp(34px, 6vw, 62px); line-height: 1.02; text-wrap: balance">Pronto para <span style="color: #FF6A13">voltar?</span></h2>
 <p style="margin: 0; max-width: 520px; color: #A1A1AA; font-size: 19px">Me conta o que aconteceu. Escolha um dos números abaixo, eu respondo e te ofereço horários para a sua consulta.</p>
 <div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: #FF8F3A">// Agende sua consulta</div>
 <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 14px">
@@ -516,18 +496,21 @@ Fisioterapia músculo-esquelética · Quiropraxia · Belém
 <div style="height: 84px; background: #050506"></div>
 </div>
 <script>
-// o aviso do Recovery Day some sozinho depois de 7 de novembro (fim do dia em Fortaleza, UTC-3)
-if (new Date() >= new Date('2026-11-08T03:00:00Z')) {
-  document.querySelectorAll('[data-evento]').forEach(function (el) { el.remove(); });
-}
-</script>
-<script>
 // contador de cliques: cada botao com data-track avisa o servidor (/c/nome); os acessos ficam nos logs do nginx
 document.addEventListener('click', function (e) {
   var a = e.target.closest && e.target.closest('[data-track]');
   if (!a) return;
   try { navigator.sendBeacon('/c/' + a.getAttribute('data-track')); } catch (err) {}
 }, true);
+</script>
+<script>
+(function () {
+  var els = document.querySelectorAll('.rv');
+  if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+  var io = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }); }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+  els.forEach(function (e) { io.observe(e); });
+  setTimeout(function () { els.forEach(function (e) { e.classList.add('in'); }); }, 4000);
+})();
 </script>
 </body>
 </html>
