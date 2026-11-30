@@ -96,6 +96,7 @@ ol.mv{padding-left:0;list-style:none;counter-reset:m;margin:0}
 ol.mv>li{counter-increment:m;margin:0 0 6px}
 ol.mv h3{display:flex;gap:12px;align-items:center;margin:26px 0 6px}
 ol.mv h3:before{content:counter(m);display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--or);color:#0B0B0D;font-size:18px;flex:none}
+.prog{position:fixed;top:0;left:0;right:0;height:3px;z-index:60}.prog i{display:block;height:100%;width:0;background:#FF6A13}
 </style>
 </head>
 <body>
@@ -193,6 +194,14 @@ document.addEventListener('click', function (e) {
 if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) {
   document.querySelectorAll('svg.anim').forEach(function (s) { try { s.pauseAnimations(); s.setCurrentTime(0); } catch (e) {} });
 }
+</script>
+<div class="prog" aria-hidden="true"><i></i></div>
+<script>
+(function () {
+  var b = document.querySelector('.prog i'); if (!b) return;
+  function f() { var d = document.documentElement, m = d.scrollHeight - d.clientHeight; b.style.width = (m > 0 ? Math.min(100, d.scrollTop / m * 100) : 0) + '%'; }
+  addEventListener('scroll', f, { passive: true }); addEventListener('resize', f); f();
+})();
 </script>
 </body>
 </html>
