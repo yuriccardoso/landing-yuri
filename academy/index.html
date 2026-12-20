@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Athletica Academy · Cursos presenciais de saúde e esporte em Belém</title>
+<meta name="claude:search" content="Página de anúncio de uma escola de cursos presenciais de saúde e esporte, com as cinco áreas de estudo e botões para entrar numa lista de espera. Visual escuro, preto com laranja, títulos quadrados e rótulos em fonte mono. Parecido com a landing page de uma escola de cursos livres.">
+<meta name="description" content="A Athletica Academy chega em 2027 com cursos presenciais de saúde e esporte em Belém, aos fins de semana. Entre na lista de espera e seja avisado antes de todo mundo.">
+<link rel="canonical" href="https://yuricardosofisio.digital/academy/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Athletica Academy · Cursos presenciais em Belém">
+<meta property="og:description" content="Cursos presenciais de saúde e esporte em Belém, a partir de 2027. Entre na lista de espera.">
+<meta property="og:url" content="https://yuricardosofisio.digital/academy/">
+<meta property="og:image" content="https://yuricardosofisio.digital/og-yuri.jpg">
+<meta name="theme-color" content="#0B0B0D">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='6' fill='%230B0B0D'/%3E%3Cpath d='M11 31 L20 9 L29 31' fill='none' stroke='%23F4F4F5' stroke-width='3.4' stroke-linejoin='round' stroke-linecap='round'/%3E%3Cpath d='M14.5 24 H25.5' stroke='%23FF6A13' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@500&family=Figtree:wght@400;500;600&display=swap">
+<style>
+/* VOICE: o mesmo do site do Yuri, direto e esportivo
+   IDEA: o planner anual pendurado na parede da clínica, com os fins de semana de curso marcados
+   PICTURE: faixa dos 12 meses de 2027 com um ponto por curso, colorido pela área
+   COLOUR and TYPE: as cores do site (preto #0B0B0D, laranja #FF6A13, cinza #A1A1AA), títulos quadrados e rótulos mono "//"
+   LAYOUT: topo escuro com brilho laranja e o planner, cartões com borda laranja, chamada final e rodapé como no site */
+:root{color-scheme:dark;--bg:#0B0B0D;--card:#151518;--line:#2A2A2F;--ink:#F4F4F5;--mute:#A1A1AA;--or:#FF6A13;--ok:#3DDC97;
+--fis:#FF6A13;--ef:#F4F4F5;--nut:#3DDC97;--psi:#FFB27A;--ges:#71717A}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.dot{animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.brand{font-family:"Chakra Petch",Figtree,sans-serif;font-weight:700;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,6vw,54px)}
+h1 em{font-style:normal;color:var(--or)}
+h2{font-size:clamp(28px,4vw,40px);margin-bottom:12px}
+h3{font-size:22px}
+p{margin:0 0 12px;max-width:68ch}
+.mono,.lb,.links a{font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:500;text-transform:uppercase;letter-spacing:.14em}
+.lb{font-size:13px;color:var(--or);margin-bottom:12px;display:block}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:rgba(11,11,13,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px max(5vw,16px)}
+.brand{display:flex;align-items:center;gap:10px;font-size:20px;letter-spacing:.02em;color:var(--ink);text-decoration:none}
+.links{display:flex;gap:22px;flex-wrap:wrap}
+.links a{color:var(--ink);text-decoration:none;font-size:12px;opacity:.85}.links a:hover{opacity:1;color:var(--or)}
+@media(max-width:760px){.links{display:none}}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;background:var(--or);color:#0B0B0D;font:600 16px Figtree,sans-serif;text-transform:uppercase;text-decoration:none;border:0;cursor:pointer;clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%)}
+.btn:hover{filter:brightness(1.08)}
+.btn.sm{min-height:40px;padding:0 16px;font-size:13px}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--or);clip-path:none;border-radius:2px;text-transform:none;font-weight:500}
+a:focus-visible,.btn:focus-visible,button:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+.hero{position:relative;background:
+radial-gradient(60% 70% at 95% 0%,rgba(255,106,19,.28),transparent 70%),
+linear-gradient(var(--card) 1px,transparent 1px) 0 0/48px 48px,
+linear-gradient(90deg,var(--card) 1px,transparent 1px) 0 0/48px 48px,var(--bg)}
+.hero .lead{font-size:18px;color:var(--mute);margin:18px 0 26px}
+.kick{display:flex;align-items:center;gap:10px}
+.kick i{width:8px;height:8px;border-radius:50%;background:var(--ok);flex:none}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.herogrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:900px){.herogrid{grid-template-columns:minmax(0,1fr)}}
+.planner{margin:0;background:rgba(23,23,25,.85);border:1px solid var(--line);border-top:3px solid var(--or);border-radius:6px;padding:18px}
+.planner .ph{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.planner .ph b{font-family:"Chakra Petch",sans-serif;font-size:30px}
+.planner .ph span{font-size:12px;color:var(--mute)}
+.arealist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.arealist li{display:flex;align-items:center;gap:12px;background:#0F0F11;border:1px solid var(--line);border-radius:4px;padding:12px 14px;font-family:"Chakra Petch",sans-serif;font-weight:600;font-size:18px}
+.arealist i{width:12px;height:12px;border-radius:50%;flex:none}
+.months{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+@media(max-width:520px){.months{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.mo{background:#0F0F11;border:1px solid var(--line);border-radius:4px;padding:8px;min-height:74px}
+.mo .mn{font:500 11px "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.1em;color:var(--mute);margin-bottom:6px}
+.mo .ds{display:flex;flex-wrap:wrap;gap:5px}
+.mo.off{opacity:.4}
+.mo.sale{border-color:var(--or)}.mo.sale .mn{color:var(--or)}
+.dot{width:16px;height:16px;border-radius:50%;animation:pop .5s ease-out both}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:14px;font-size:13px;color:var(--mute)}
+.legend i,.tag i,.chip i{display:inline-block;width:10px;height:10px;border-radius:50%;flex:none}
+.legend i{margin-right:6px}
+.strip{border-block:1px solid var(--line);background:#0F0F11}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding:18px max(5vw,16px)}
+@media(max-width:760px){.strip .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.strip b{display:block;font-family:"Chakra Petch",sans-serif;font-size:20px}
+.strip span{font-size:13px;color:var(--mute)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+@media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--or);border-radius:6px;padding:22px}
+.card .lb{margin-bottom:8px}.card p{color:var(--mute);margin:6px 0 0}
+.stackc{display:grid;gap:14px}
+.areas{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:2px;padding:7px 12px;font-size:14px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 16px}
+.filters button{min-height:44px;font:500 12px "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.1em;border-radius:2px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--or);color:#0B0B0D;border-color:var(--or)}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+th,td{text-align:left;padding:13px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:500 11px "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.12em;color:var(--or);background:#0F0F11}
+td.d,td.o{white-space:nowrap;font-weight:600}
+td{color:var(--ink)}
+tr:last-child td{border-bottom:0}
+.tag{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;color:var(--mute)}
+.small{font-size:14px;color:var(--mute)}
+.cta{text-align:center;background:radial-gradient(60% 80% at 50% 100%,rgba(255,106,19,.22),transparent 70%),var(--bg);border-top:1px solid var(--line)}
+.cta p{margin:0 auto 24px;color:var(--mute)}
+.msg{margin:18px auto 0;max-width:520px;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:12px 16px;font-size:14px;color:var(--ink)}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;align-items:center}
+footer a{color:var(--ink)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 14px;padding-inline-start:8em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--or);font:500 11px "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.1em;padding-top:3px}.stack td:empty{display:none}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Principal"><div class="wrap">
+  <a class="brand" href="/academy/">
+    <svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#F4F4F5" stroke-width="2.5"/><path d="M11 30 L20 9 L29 30" fill="none" stroke="#F4F4F5" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M14.5 23 H25.5" stroke="#FF6A13" stroke-width="3.2" stroke-linecap="round"/></svg>
+    ATHLETICA ACADEMY</a>
+  <div class="links"><a href="#para-quem">Para quem é</a><a href="#como">Como funciona</a><a href="#lista">Lista de espera</a></div>
+  <a class="btn sm js-form" href="#lista">Lista de espera</a>
+</div></nav>
+
+<header class="hero band" id="topo"><div class="wrap herogrid">
+  <div>
+    <span class="lb kick"><i></i>Cursos presenciais · Saúde e esporte · Belém</span>
+    <h1>Cursos presenciais de saúde e esporte em <em>Belém.</em></h1>
+    <p class="lead">A Athletica Academy chega em 2027 com cursos aos fins de semana, docentes convidados e a prática clínica da Athletica Life &amp; Sports.</p>
+    <div class="ctas"><a class="btn js-form" href="#lista">Entrar na lista de espera</a><a class="btn ghost" href="#para-quem">Conhecer a Academy</a></div>
+  </div>
+  <figure class="planner" aria-label="As cinco áreas da Athletica Academy">
+    <div class="ph"><b>2027</b><span class="mono" style="color:var(--or)">Turmas em breve</span></div>
+    <ul class="arealist" id="arealist"></ul>
+    <p class="small" style="margin:14px 0 0">Temas, datas e docentes saem primeiro para quem está na lista de espera.</p>
+  </figure>
+</div></header>
+
+<div class="strip"><div class="wrap">
+  <div><b>2027</b><span>primeiras turmas</span></div>
+  <div><b>Sáb e dom</b><span>cursos presenciais</span></div>
+  <div><b>5 áreas</b><span>da saúde e do esporte</span></div>
+  <div><b>Belém, PA</b><span>Athletica Life &amp; Sports</span></div>
+</div></div>
+
+<section class="band" id="para-quem"><div class="wrap two">
+  <div>
+    <span class="lb">// Para quem é</span>
+    <h2>Prática baseada em evidências, aplicada ao esporte e à clínica.</h2>
+    <p class="small">Para fisioterapeutas, profissionais de educação física, nutricionistas, psicólogos e estudantes da saúde que querem prática baseada em evidências, aplicada ao esporte e à clínica.</p>
+    <div class="areas" id="areas"></div>
+  </div>
+  <div id="como">
+    <span class="lb">// Como funciona</span>
+    <div class="stackc">
+      <div class="card"><span class="lb">Formato</span><h3>Presencial</h3><p>Aos sábados e domingos, em Belém.</p></div>
+      <div class="card"><span class="lb">Conteúdo</span><h3>Cinco áreas</h3><p>Fisioterapia, Educação Física, Nutrição, Psicologia do Esporte e Gestão e Empreendedorismo.</p></div>
+      <div class="card"><span class="lb">Lista de espera</span><h3>Quem está na lista sabe antes</h3><p>Os temas, as datas e os docentes de cada curso saem primeiro para a lista de espera, antes da divulgação geral.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band cta" id="lista"><div class="wrap">
+  <span class="lb">// Lista de espera</span>
+  <h2>Seja avisado antes de todo mundo.</h2>
+  <p>Entre na lista de espera e receba primeiro os temas, as datas, os docentes e a abertura das inscrições.</p>
+  <a class="btn js-form" id="go" href="#lista">Quero entrar na lista</a>
+  <div class="msg" id="msg" hidden>O formulário da lista de espera abre em breve. Volte aqui ou acompanhe o @yuriccardoso no Instagram.</div>
+</div></section>
+
+<footer class="band" style="padding-block:24px"><div class="wrap">
+  <span>Athletica Academy · uma iniciativa da Athletica Life &amp; Sports · Belém, PA</span>
+  <a href="/">yuricardosofisio.digital</a>
+</div></footer>
+
+<script>
+{
+const A=[["Fisioterapia","var(--fis)"],["Educação Física","var(--ef)"],["Nutrição","var(--nut)"],["Psicologia do Esporte","var(--psi)"],["Gestão e Empreendedorismo","var(--ges)"]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById("arealist").innerHTML=A.map(a=>`<li><i style="background:${a[1]}"></i>${esc(a[0])}</li>`).join("");
+document.getElementById("areas").innerHTML=A.map(a=>`<span class="chip"><i style="background:${a[1]}"></i>${esc(a[0])}</span>`).join("");
+/* Link do formulário da lista de espera: cole aqui quando estiver pronto */
+const FORM="";
+for(const a of document.querySelectorAll(".js-form")){if(FORM){a.href=FORM;a.target="_blank";a.rel="noopener"}}
+if(!FORM)document.getElementById("go").addEventListener("click",e=>{e.preventDefault();document.getElementById("msg").hidden=false});
+}
+</script>
+</body>
+</html>
