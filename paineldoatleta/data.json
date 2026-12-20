@@ -1,0 +1,88 @@
+{
+ "exemplo": true,
+ "atualizado": "2026-12-20",
+ "proxima_prova": {
+  "nome": "Hyrox",
+  "data": "2027-01-30",
+  "local": "Boulevard Shopping Belém",
+  "inicio_preparo": "2026-11-02"
+ },
+ "semana": [
+  {
+   "dia": "SEG",
+   "mods": [
+    "B",
+    "H"
+   ]
+  },
+  {
+   "dia": "TER",
+   "mods": [
+    "C",
+    "T",
+    "H"
+   ]
+  },
+  {
+   "dia": "QUA",
+   "mods": [
+    "B",
+    "H"
+   ]
+  },
+  {
+   "dia": "QUI",
+   "mods": [
+    "C",
+    "T",
+    "H"
+   ]
+  },
+  {
+   "dia": "SEX",
+   "mods": [
+    "B",
+    "H"
+   ]
+  },
+  {
+   "dia": "SÁB",
+   "mods": [
+    "T",
+    "H"
+   ]
+  },
+  {
+   "dia": "DOM",
+   "mods": [
+    "C"
+   ]
+  }
+ ],
+ "mes": {
+  "rotulo": "exemplo",
+  "km": 120,
+  "sessoes": 22,
+  "horas": 24,
+  "semanas_seguidas": 8
+ },
+ "volume_semanal": [
+  24,
+  32,
+  28,
+  40,
+  36,
+  46,
+  34,
+  52
+ ],
+ "provas": [
+  {
+   "nome": "[PROVA DE EXEMPLO]",
+   "data": "2026-10-11",
+   "resultado": "[tempo]"
+  }
+ ],
+ "ajuste": "[Frase de exemplo: reduzi o volume de corrida para proteger o tendão antes do Hyrox.]",
+ "fotos": []
+}
