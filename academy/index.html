@@ -104,6 +104,17 @@ tr:last-child td{border-bottom:0}
 .cta{text-align:center;background:radial-gradient(60% 80% at 50% 100%,rgba(255,106,19,.22),transparent 70%),var(--bg);border-top:1px solid var(--line)}
 .cta p{margin:0 auto 24px;color:var(--mute)}
 .msg{margin:18px auto 0;max-width:520px;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:12px 16px;font-size:14px;color:var(--ink)}
+.wl{max-width:640px;margin:0 auto;text-align:left;display:grid;gap:14px}
+.wl .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:620px){.wl .row2{grid-template-columns:1fr}}
+.wl label{display:grid;gap:6px;font-size:14px;color:var(--ink)}.wl small{color:var(--mute)}
+.wl input:not([type=checkbox]),.wl select{min-height:48px;background:var(--card);border:1px solid var(--line);border-radius:2px;color:var(--ink);font:16px Figtree,sans-serif;padding:0 14px}
+.wl input:focus,.wl select:focus{outline:2px solid var(--or);outline-offset:1px}
+.wl fieldset{border:0;padding:0;margin:0}.wl legend{font-size:14px;margin-bottom:8px}
+.wl .opts{display:flex;flex-wrap:wrap;gap:8px}.wl .chip{display:inline-flex;cursor:pointer;min-height:44px}
+.wl input[type=checkbox]{accent-color:var(--or);width:18px;height:18px;margin:0}
+.wl .ok{display:flex;gap:10px;align-items:flex-start;color:var(--mute);font-size:14px}.wl .ok input{margin-top:3px;flex:none}
+.wl .btn{justify-self:center;margin-top:6px}.wl .btn:disabled{opacity:.6;cursor:wait}
+.msg.bad{border-color:#FF8A96}
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;align-items:center}
 footer a{color:var(--ink)}
@@ -162,8 +173,24 @@ footer a{color:var(--ink)}
   <span class="lb">// Lista de espera</span>
   <h2>Seja avisado antes de todo mundo.</h2>
   <p>Entre na lista de espera e receba primeiro os temas, as datas, os docentes e a abertura das inscrições.</p>
-  <a class="btn js-form" id="go" href="#lista">Quero entrar na lista</a>
-  <div class="msg" id="msg" hidden>O formulário da lista de espera abre em breve. Volte aqui ou acompanhe o @yuriccardoso no Instagram.</div>
+  <form class="wl" id="wl" novalidate>
+    <div class="row2">
+      <label>Nome completo<input name="nome" autocomplete="name" required maxlength="120"></label>
+      <label>WhatsApp com DDD<input name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(91) 90000-0000" required></label>
+    </div>
+    <div class="row2">
+      <label>E-mail<input name="email" type="email" autocomplete="email" required maxlength="160"></label>
+      <label>Cidade <small>(opcional)</small><input name="cidade" autocomplete="address-level2" maxlength="80"></label>
+    </div>
+    <label>Profissão<select name="profissao" required>
+      <option value="" selected disabled>Escolha</option>
+      <option>Fisioterapeuta</option><option>Profissional de Educação Física</option><option>Nutricionista</option><option>Psicólogo(a)</option><option>Estudante</option><option>Outra</option>
+    </select></label>
+    <fieldset><legend>Áreas de interesse <small>(pode marcar várias)</small></legend><div class="opts" id="wlareas"></div></fieldset>
+    <label class="ok"><input type="checkbox" name="autorizacao" required> Autorizo a Athletica Academy a me enviar avisos sobre cursos por WhatsApp e e-mail. Posso sair da lista quando quiser.</label>
+    <button class="btn" type="submit" id="go">Quero entrar na lista</button>
+    <div class="msg" id="msg" role="status" hidden></div>
+  </form>
 </div></section>
 
 <footer class="band" style="padding-block:24px"><div class="wrap">
@@ -177,10 +204,30 @@ const A=[["Fisioterapia","var(--fis)"],["Educação Física","var(--ef)"],["Nutr
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 document.getElementById("arealist").innerHTML=A.map(a=>`<li><i style="background:${a[1]}"></i>${esc(a[0])}</li>`).join("");
 document.getElementById("areas").innerHTML=A.map(a=>`<span class="chip"><i style="background:${a[1]}"></i>${esc(a[0])}</span>`).join("");
-/* Link do formulário da lista de espera: cole aqui quando estiver pronto */
-const FORM="";
-for(const a of document.querySelectorAll(".js-form")){if(FORM){a.href=FORM;a.target="_blank";a.rel="noopener"}}
-if(!FORM)document.getElementById("go").addEventListener("click",e=>{e.preventDefault();document.getElementById("msg").hidden=false});
+/* Lista de espera: salva no Supabase (projeto athletica-academy, tabela lista_espera; o visitante só consegue inserir) */
+const SB="https://kkxkjqjbuytoxsehdgva.supabase.co/rest/v1/lista_espera",KEY="sb_publishable_DXXJHDPVn0UmuhlyGHovpw_u6i9lrVC";
+document.getElementById("wlareas").innerHTML=A.map(a=>`<label class="chip"><input type="checkbox" name="areas" value="${esc(a[0])}"> ${esc(a[0])}</label>`).join("");
+const f=document.getElementById("wl"),msg=document.getElementById("msg"),go=document.getElementById("go");
+const say=(t,bad)=>{msg.textContent=t;msg.hidden=false;msg.classList.toggle("bad",!!bad)};
+f.addEventListener("submit",async e=>{
+  e.preventDefault();
+  const d=new FormData(f),tel=String(d.get("whatsapp")||"").replace(/\D/g,"");
+  const body={nome:String(d.get("nome")||"").trim(),whatsapp:tel,email:String(d.get("email")||"").trim().toLowerCase(),
+    profissao:d.get("profissao")||"",cidade:String(d.get("cidade")||"").trim()||null,areas:d.getAll("areas"),
+    autorizacao:d.get("autorizacao")==="on",origem:(document.referrer||"direto").slice(0,200)};
+  if(body.nome.length<2)return say("Preencha seu nome completo.",1);
+  if(tel.length<10||tel.length>13)return say("Confira o WhatsApp com DDD.",1);
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(body.email))return say("Confira o e-mail.",1);
+  if(!body.profissao)return say("Escolha sua profissão.",1);
+  if(!body.autorizacao)return say("Marque a autorização para receber os avisos.",1);
+  go.disabled=true;go.textContent="Enviando…";
+  try{
+    const r=await fetch(SB,{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify(body)});
+    if(r.ok||r.status===409){f.querySelectorAll("label,fieldset,.row2").forEach(x=>x.hidden=true);go.hidden=true;
+      say(r.status===409?"Você já está na lista de espera. Avisamos assim que as inscrições abrirem.":"Pronto, você está na lista de espera da Athletica Academy. Os temas, as datas e a abertura das inscrições chegam primeiro para você.");}
+    else throw new Error(r.status);
+  }catch(err){say("Não deu para enviar agora. Tente de novo em instantes.",1);go.disabled=false;go.textContent="Quero entrar na lista"}
+});
 }
 </script>
 </body>
