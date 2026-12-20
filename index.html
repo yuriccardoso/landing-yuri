@@ -104,19 +104,49 @@ Fisioterapia músculo-esquelética · Quiropraxia · Belém
 </header>
 
 <!-- MENU -->
-<nav id="menu" aria-label="Atalhos da página" style="position: sticky; top: 0; z-index: 40; background: rgba(11,11,13,0.94); border-bottom: 1px solid #2A2A2F; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px)">
-<div style="max-width: 1120px; margin: 0 auto; box-sizing: border-box; padding: 0 12px; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; align-items: center">
-<a href="#sobre" data-track="menu-sobre">Sobre</a><a href="#atendimento" data-track="menu-atendimento">Atendimento</a><a href="#como-funciona" data-track="menu-como-funciona">Como funciona</a><a href="#papo-de-fisio" data-track="menu-papo">Papo de Fisio</a><a href="#guias" data-track="menu-guias">Guias</a><a href="#duvidas" data-track="menu-duvidas">D&uacute;vidas</a><a href="#painel" data-track="menu-painel">Painel</a><a href="#agendar" data-track="menu-agendar" class="m-cta">Agendar</a>
+<nav id="menu" aria-label="Atalhos da p&aacute;gina" style="position: sticky; top: 0; z-index: 40; background: rgba(11,11,13,0.94); border-bottom: 1px solid #2A2A2F; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px)">
+<div class="mbar">
+<a class="m-in" href="#sobre" data-track="menu-sobre">Sobre</a><a class="m-in" href="#atendimento" data-track="menu-atendimento">Atendimento</a><a class="m-in" href="#guias" data-track="menu-guias">Guias</a><a class="m-in" href="#duvidas" data-track="menu-duvidas">D&uacute;vidas</a>
+<button type="button" id="mmais" aria-expanded="false" aria-controls="mpanel" data-track="menu-mais"><span class="m-d">Mais</span><span class="m-m">Menu</span> <i aria-hidden="true">&#9662;</i></button>
+<a href="#agendar" data-track="menu-agendar" class="m-cta">Agendar</a>
+</div>
+<div id="mpanel" hidden>
+<div class="mp-in">
+<div class="mp-g m-m"><span>Nesta p&aacute;gina</span><a href="#sobre" data-track="menu-sobre">Sobre</a><a href="#atendimento" data-track="menu-atendimento">Atendimento</a><a href="#como-funciona" data-track="menu-como-funciona">Como funciona</a><a href="#guias" data-track="menu-guias">Guias</a><a href="#duvidas" data-track="menu-duvidas">D&uacute;vidas</a></div>
+<div class="mp-g"><span>Conte&uacute;do e projetos</span><a href="/papo-de-fisio/" data-track="menu-papo">Papo de Fisio</a><a href="/paineldoatleta/" data-track="menu-painel">Painel do atleta</a><a href="/academy/" data-track="menu-academy">Athletica Academy</a></div>
+</div>
 </div>
 </nav>
 <style>
-#menu a{flex:none;display:inline-flex;align-items:center;min-height:48px;padding:0 14px;font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#D4D4D8;text-decoration:none}
-#menu a:hover{color:#FF8F3A}
-#menu a:focus-visible{outline:3px solid #FF6A13;outline-offset:-3px}
+#menu .mbar{max-width:1120px;margin:0 auto;box-sizing:border-box;padding:0 12px;display:flex;gap:4px;align-items:center}
+#menu a,#menu button{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:48px;padding:0 14px;font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#D4D4D8;text-decoration:none;background:none;border:0;cursor:pointer}
+#menu a:hover,#menu button:hover{color:#FF8F3A}
+#menu a:focus-visible,#menu button:focus-visible{outline:3px solid #FF6A13;outline-offset:-3px}
 #menu a.m-cta{margin-left:auto;color:#FF6A13;font-weight:500}
-#menu div::-webkit-scrollbar{display:none}
+#menu button i{font-style:normal;font-size:11px;transition:transform .15s}
+#menu button[aria-expanded=true] i{transform:rotate(180deg)}
+#mpanel{position:absolute;left:0;right:0;top:100%;background:#0B0B0D;border-bottom:1px solid #2A2A2F}
+#mpanel[hidden]{display:none}
+#mpanel{max-height:calc(100vh - 56px);overflow-y:auto}
+#mpanel .mp-in{max-width:1120px;margin:0 auto;box-sizing:border-box;padding:8px 12px 14px;display:flex;flex-direction:column;gap:6px}
+#mpanel .mp-g{display:flex;flex-direction:column}
+#mpanel .mp-g span{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#FF8F3A;padding:10px 14px 2px}
+#mpanel .mp-g a{min-height:48px;display:flex;align-items:center;padding:0 14px;font-family:'Chakra Petch','Figtree',sans-serif;font-weight:700;font-size:19px;letter-spacing:.01em;text-transform:none;color:#F4F4F5;text-decoration:none}
+#mpanel .mp-g a:hover{color:#FF8F3A}
+#menu .m-m{display:none}
+@media(min-width:721px){#mpanel{left:auto;right:max(12px,calc((100vw - 1120px)/2 + 12px));width:280px;border:1px solid #2A2A2F;border-radius:0 0 6px 6px}}
+@media(max-width:720px){#menu .m-in{display:none}#menu .m-d{display:none}#menu span.m-m,#menu .mp-g.m-m{display:inline}#menu .mp-g.m-m{display:flex}#menu button{margin-right:auto}}
 section[id]{scroll-margin-top:56px}
 </style>
+<script>
+(function(){var b=document.getElementById('mmais'),p=document.getElementById('mpanel');if(!b||!p)return;
+function set(o){b.setAttribute('aria-expanded',o?'true':'false');p.hidden=!o}
+b.addEventListener('click',function(){set(p.hidden)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!p.hidden){set(false);b.focus()}});
+document.addEventListener('click',function(e){if(!p.hidden&&!e.target.closest('#menu'))set(false)});
+p.addEventListener('click',function(e){if(e.target.closest('a[href^="#"]'))set(false)});
+})();
+</script>
 
 <!-- SPECS -->
 <section class="rv" style="background: #101013; border-bottom: 1px solid #2A2A2F">
