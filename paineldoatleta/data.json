@@ -73,7 +73,43 @@
   32,
   32
  ],
- "provas": [],
+ "provas": [
+  {
+   "nome": "AP Run · 21 km",
+   "data": "2026-11-08",
+   "resultado": "1h34m24s"
+  },
+  {
+   "nome": "GuardaRun · 7,46 km",
+   "data": "2026-09-19",
+   "resultado": "31m53s"
+  },
+  {
+   "nome": "Corrida OAB · 10 milhas (16 km)",
+   "data": "2026-08-30",
+   "resultado": "1h12m03s"
+  },
+  {
+   "nome": "Corrida do Sesi · 10 km",
+   "data": "2026-05-01",
+   "resultado": "44m55s"
+  },
+  {
+   "nome": "AP Run · 21 km",
+   "data": "2025-11-30",
+   "resultado": "1h37m50s"
+  },
+  {
+   "nome": "Meia Maratona da Amazônia · 21,1 km",
+   "data": "2025-09-14",
+   "resultado": "1h41m41s"
+  },
+  {
+   "nome": "Corrida Track & Field · 10 km",
+   "data": "2025-07-27",
+   "resultado": "50m04s"
+  }
+ ],
  "ajuste": "",
  "fotos": []
 }

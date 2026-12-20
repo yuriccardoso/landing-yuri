@@ -53,7 +53,7 @@ footer div{max-width:1040px;margin:0 auto;padding:24px 20px 110px;display:flex;f
 section.blk{padding:44px 0 0}
 .lbl{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--or2)}
 .grid2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px}
-.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.grid3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.grid3 .full{grid-column:1/-1}
 @media(max-width:860px){.grid2,.grid3{grid-template-columns:minmax(0,1fr)}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:24px;display:flex;flex-direction:column;gap:16px}
 .race h2{margin:0;font-size:clamp(44px,8vw,72px);line-height:.95}
@@ -110,7 +110,7 @@ table.pv td:last-child{font-family:'JetBrains Mono',monospace;color:var(--or2)}
 <section class="blk"><div class="grid3">
 <div class="card"><div class="lbl">// Números do mês <span id="mr" style="color:var(--mut)"></span></div><div class="mets" id="mt"></div></div>
 <div class="card"><div class="lbl">// Corrida: últimas semanas</div><div><div class="vol" id="vol"></div><div class="pl" style="margin-top:8px"><span>8 SEMANAS ATRÁS</span><span>ESTA SEMANA</span></div></div></div>
-<div class="card"><div class="lbl">// Histórico de provas</div><table class="pv"><thead><tr><th>PROVA</th><th>DATA</th><th>RESULTADO</th></tr></thead><tbody id="pv"></tbody></table></div>
+<div class="card full"><div class="lbl">// Histórico de provas</div><table class="pv"><thead><tr><th>PROVA</th><th>DATA</th><th>RESULTADO</th></tr></thead><tbody id="pv"></tbody></table></div>
 </div></section>
 
 <section class="blk" id="adjs"><div class="card adj"><div class="lbl">// Ajuste da semana</div><p id="adj"></p><p style="font-family:'Figtree',sans-serif;font-weight:400;font-size:15px;color:var(--mut);margin-top:12px">Cada semana eu conto o que mudou no meu treino e por quê.</p></div></section>
