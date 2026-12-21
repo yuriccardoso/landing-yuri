@@ -1,6 +1,6 @@
 {
  "exemplo": false,
- "atualizado": "2026-12-19",
+ "atualizado": "2026-12-21",
  "proxima_prova": {
   "nome": "Hyrox",
   "data": "2027-01-30",
@@ -57,11 +57,11 @@
   }
  ],
  "mes": {
-  "rotulo": "dezembro, até dia 19",
-  "km": 85,
-  "sessoes": 25,
-  "horas": 21,
-  "semanas_seguidas": 40
+  "rotulo": "dezembro, até dia 21",
+  "km": 91,
+  "sessoes": 27,
+  "horas": 23,
+  "semanas_seguidas": 41
  },
  "volume_semanal": [
   43,
