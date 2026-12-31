@@ -1,6 +1,6 @@
 {
  "exemplo": false,
- "atualizado": "2026-12-21",
+ "atualizado": "2026-12-31",
  "proxima_prova": {
   "nome": "Hyrox",
   "data": "2027-01-30",
@@ -57,21 +57,21 @@
   }
  ],
  "mes": {
-  "rotulo": "dezembro, até dia 21",
-  "km": 91,
-  "sessoes": 27,
-  "horas": 23,
-  "semanas_seguidas": 41
+  "rotulo": "2027 começa em 01/01",
+  "km": 0,
+  "sessoes": 0,
+  "horas": 0,
+  "semanas_seguidas": 0
  },
  "volume_semanal": [
-  43,
-  50,
-  32,
-  12,
-  30,
-  22,
-  32,
-  32
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
  ],
  "provas": [
   {
@@ -110,6 +110,5 @@
    "resultado": "50m04s"
   }
  ],
- "ajuste": "Meia maratona em 1h34m24s, e agora o foco muda: faltam 6 semanas para o Hyrox.",
  "fotos": []
 }
