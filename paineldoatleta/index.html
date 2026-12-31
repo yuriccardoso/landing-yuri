@@ -85,6 +85,39 @@ table.pv td:last-child{font-family:'JetBrains Mono',monospace;color:var(--or2)}
 .ph figcaption{padding:10px 14px;font-size:14px;color:var(--mut)}
 .disc{font-size:14px;color:var(--mut);margin:36px 0 0}
 .hide{display:none!important}
+
+.rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}.rv.in{opacity:1;transform:none}
+.card{transition:border-color .2s}.card:hover{border-color:#4a3320}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+.calw{overflow-x:auto;padding-bottom:6px}
+.calin{min-width:640px}
+.mlab{display:grid;grid-template-columns:repeat(53,minmax(0,1fr));gap:3px;margin-bottom:6px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.08em;color:var(--mut);text-transform:uppercase}
+.mlab span{white-space:nowrap;overflow:visible}
+.cal{display:grid;grid-template-rows:repeat(7,auto);grid-template-columns:repeat(53,minmax(0,1fr));grid-auto-flow:column;gap:3px}
+.cal i{display:block;aspect-ratio:1;border-radius:2px;background:#1C1C20}
+.cal i.x{background:transparent}
+.cal i.l1{background:#7a3a12}.cal i.l2{background:var(--or)}.cal i.l3{background:#FFB27A}
+.cal i.hj{outline:1.5px solid var(--or2);outline-offset:1px}
+.calh{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px}
+.calh b{font-family:'Chakra Petch',sans-serif;font-size:clamp(28px,4vw,40px);color:var(--or);line-height:1}
+.calh span{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--mut)}
+.calleg{display:flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--mut);margin-top:12px}
+.calleg i{display:inline-block;width:12px;height:12px;border-radius:2px;background:#1C1C20}
+.calleg i.l1{background:#7a3a12}.calleg i.l2{background:var(--or)}.calleg i.l3{background:#FFB27A}
+.recs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media(max-width:860px){.recs{grid-template-columns:minmax(0,1fr)}}
+.rec{border-top:3px solid var(--or)}
+.rec .d{font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.rec b{font-family:'Chakra Petch',sans-serif;font-size:clamp(40px,6vw,52px);line-height:1;color:var(--tx)}
+.rec .m{font-size:14px;color:var(--mut)}.rec .m em{font-style:normal;color:var(--or2);font-family:'JetBrains Mono',monospace}
+.mix{display:flex;flex-direction:column;gap:12px}
+.mx{display:grid;grid-template-columns:90px 1fr 48px;gap:12px;align-items:center;font-size:15px}
+.mx .t{height:14px;background:#24242A;border-radius:3px;overflow:hidden}.mx .t i{display:block;height:100%;width:0;border-radius:3px;transition:width 1s ease}
+.mx b{font-family:'JetBrains Mono',monospace;font-size:14px;text-align:right;font-weight:500}
+.mx .C i{background:#FF6A13}.mx .H i{background:#F4F4F5}.mx .B i{background:#7DD3FC}.mx .T i{background:#FFC24D}
+.meta2 b.big{font-family:'Chakra Petch',sans-serif;font-size:clamp(40px,6vw,56px);line-height:1;color:var(--or)}
+.meta2 b.big small{font-size:.4em;color:var(--mut);font-weight:500}
+.vazio{font-size:14px;color:var(--mut);margin:0}
 </style>
 </head>
 <body>
@@ -111,6 +144,17 @@ table.pv td:last-child{font-family:'JetBrains Mono',monospace;color:var(--or2)}
 <div class="card"><div class="lbl">// Números do mês <span id="mr" style="color:var(--mut)"></span></div><div class="mets" id="mt"></div></div>
 <div class="card"><div class="lbl">// Corrida: últimas semanas</div><div><div class="vol" id="vol"></div><div class="pl" style="margin-top:8px"><span>8 SEMANAS ATRÁS</span><span>ESTA SEMANA</span></div></div></div>
 <div class="card full"><div class="lbl">// Histórico de provas</div><table class="pv"><thead><tr><th>PROVA</th><th>DATA</th><th>RESULTADO</th></tr></thead><tbody id="pv"></tbody></table></div>
+</div></section>
+
+<section class="blk"><div class="card" id="calc"><div class="calh"><div><div class="lbl">// Constância 2027</div></div><div><b id="calcnt">0</b> <span>dias treinados em 2027</span></div></div>
+<div class="calw"><div class="calin"><div class="mlab" id="mlab"></div><div class="cal" id="cal"></div></div></div>
+<div class="calleg">menos <i></i><i class="l1"></i><i class="l2"></i><i class="l3"></i> mais · um quadrado por dia</div></div></section>
+
+<section class="blk" id="recs"><div class="lbl" style="margin-bottom:14px">// Melhores marcas</div><div class="recs" id="rec"></div></section>
+
+<section class="blk"><div class="grid3">
+<div class="card meta2" id="metac"><div class="lbl" id="metal">// Meta do ano</div><div><b class="big" id="metan"></b></div><div><div class="prog"><i id="metap" style="width:0"></i></div><div class="pl" style="margin-top:6px"><span id="metaf"></span><span id="metat"></span></div></div></div>
+<div class="card" id="mixc"><div class="lbl">// Para onde vai o meu tempo <span style="color:var(--mut)">· 2027</span></div><div class="mix" id="mix"></div><p class="vazio" id="mixv"></p></div>
 </div></section>
 
 <section class="blk" id="adjs"><div class="card adj"><div class="lbl">// Ajuste da semana</div><p id="adj"></p><p style="font-family:'Figtree',sans-serif;font-weight:400;font-size:15px;color:var(--mut);margin-top:12px">Cada semana eu conto o que mudou no meu treino e por quê.</p></div></section>
@@ -148,6 +192,26 @@ fetch('data.json?v='+Date.now()).then(function(r){return r.json()}).then(functio
   V.forEach(function(v){var i=document.createElement('i');i.style.height=Math.max(3,v/mx*100)+'%';i.title=v+' km';$('vol').appendChild(i)});
   (D.provas||[]).forEach(function(p){var r=mk('tr');r.appendChild(mk('td',null,p.nome));r.appendChild(mk('td',null,fmt(p.data)));r.appendChild(mk('td',null,p.resultado||'—'));$('pv').appendChild(r)});
   if(!(D.provas||[]).length){var r=mk('tr');r.appendChild(mk('td',null,'Em breve'));r.appendChild(mk('td'));r.appendChild(mk('td'));$('pv').appendChild(r)}
+
+  // ---- v2: calendário, marcas, meta, mix, animações
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function onView(el,fn){if(reduce||!('IntersectionObserver' in window)){fn();return}var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){o.disconnect();fn()}})},{threshold:.25});o.observe(el)}
+  function cu(el,t,dec){if(reduce||isNaN(t)||t<=0){return}var t0=null;(function f(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/900),v=t*(1-Math.pow(1-k,3));el.textContent=dec?v.toFixed(dec).replace('.',','):Math.round(v);if(k<1)requestAnimationFrame(f)})(performance.now())}
+  var dias=D.dias||{},Y=2027,d0=new Date(Y,0,1),off=(d0.getDay()+6)%7,cal=$('cal'),hoje=new Date(),hs=hoje.getFullYear()+'-'+('0'+(hoje.getMonth()+1)).slice(-2)+'-'+('0'+hoje.getDate()).slice(-2),n=0;
+  for(var k=0;k<off;k++){cal.appendChild(mk('i','x'))}
+  for(var dd=new Date(Y,0,1);dd.getFullYear()===Y;dd.setDate(dd.getDate()+1)){var key=Y+'-'+('0'+(dd.getMonth()+1)).slice(-2)+'-'+('0'+dd.getDate()).slice(-2),v=dias[key]||0,c=mk('i',v>=3?'l3':v==2?'l2':v==1?'l1':'');if(v>0)n++;if(key===hs)c.className+=' hj';c.title=fmt(key)+(v?' · '+v+(v>1?' treinos':' treino'):'');cal.appendChild(c)}
+  var ms=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+  ms.forEach(function(m,i){var doy=Math.round((new Date(Y,i,1)-d0)/864e5),col=Math.floor((off+doy)/7);var sp=mk('span',null,m);sp.style.gridColumn=(col+1)+'';$('mlab').appendChild(sp)});
+  $('calcnt').textContent=n;onView($('calc'),function(){cu($('calcnt'),n)});
+  (D.recordes||[]).forEach(function(r){var c=mk('div','card rec');c.appendChild(mk('div','d',r.dist));c.appendChild(mk('b',null,r.tempo));var pace=r.seg&&r.km?Math.round(r.seg/r.km):0,m=mk('div','m');m.appendChild(document.createTextNode(r.prova+' · '+fmt(r.data)));if(pace){m.appendChild(document.createElement('br'));m.appendChild(document.createTextNode('ritmo médio '));m.appendChild(mk('em',null,Math.floor(pace/60)+':'+('0'+(pace%60)).slice(-2)+'/km'))}c.appendChild(m);$('rec').appendChild(c)});
+  if(!(D.recordes||[]).length){$('recs').classList.add('hide')}
+  var MA=D.meta_ano;if(MA&&MA.alvo){var fe=MA.feito||0,pc2=Math.min(100,fe/MA.alvo*100);$('metal').textContent='// '+(MA.rotulo||'Meta do ano');var bn=$('metan'),nu=mk('span',null,fe);bn.appendChild(nu);bn.appendChild(mk('small',null,' / '+MA.alvo+' '+(MA.unidade||'km')));$('metaf').textContent=Math.round(pc2)+'% da meta';$('metat').textContent='01/01 → 31/12';onView($('metac'),function(){$('metap').style.transition='width 1s ease';$('metap').style.width=pc2+'%';cu(nu,fe)})}else{$('metac').classList.add('hide');$('mixc').classList.add('full')}
+  var HM=D.horas_modalidade||{},nm={C:'Corrida',H:'Hyrox',B:'Bike',T:'Tênis'},tot=0;['C','H','B','T'].forEach(function(k2){tot+=HM[k2]||0});
+  ['C','H','B','T'].forEach(function(k2){var h=HM[k2]||0,pc3=tot?Math.round(h/tot*100):0,r=mk('div','mx');r.appendChild(mk('span',null,nm[k2]));var t=mk('div','t '+k2),i=document.createElement('i');t.appendChild(i);r.appendChild(t);r.appendChild(mk('b',null,pc3+'%'));$('mix').appendChild(r);onView($('mixc'),function(){setTimeout(function(){i.style.width=pc3+'%'},80)})});
+  if(!tot){$('mixv').textContent='Aparece com os primeiros treinos de 2027.'}else{$('mixv').classList.add('hide')}
+  document.querySelectorAll('#mt b').forEach(function(b){var t=parseFloat(b.textContent);onView(b,function(){cu(b,t)})});
+  var rc=$('rc');if(rc){cu(rc,parseFloat(rc.textContent))}
+  if(!reduce&&'IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.08});document.querySelectorAll('main .card').forEach(function(c){if(c.getBoundingClientRect().top>innerHeight){c.classList.add('rv');io.observe(c)}})}
   if(D.ajuste){$('adj').textContent=D.ajuste}else{$('adjs').classList.add('hide')}
   var F=D.fotos||[];if(!F.length){$('phs').classList.add('hide')}
   F.forEach(function(f){var g=mk('figure'),i=document.createElement('img');i.src=f.src;i.alt=f.alt||'';i.loading='lazy';g.appendChild(i);g.appendChild(mk('figcaption',null,f.legenda||''));$('ph').appendChild(g)});

@@ -110,5 +110,38 @@
    "resultado": "50m04s"
   }
  ],
- "fotos": []
+ "fotos": [],
+ "dias": {},
+ "horas_modalidade": {
+  "C": 0,
+  "H": 0,
+  "B": 0,
+  "T": 0
+ },
+ "recordes": [
+  {
+   "dist": "10 km",
+   "km": 10,
+   "seg": 2695,
+   "tempo": "44m55s",
+   "prova": "Corrida do Sesi",
+   "data": "2026-05-01"
+  },
+  {
+   "dist": "10 milhas · 16 km",
+   "km": 16,
+   "seg": 4323,
+   "tempo": "1h12m03s",
+   "prova": "Corrida OAB",
+   "data": "2026-08-30"
+  },
+  {
+   "dist": "Meia maratona · 21 km",
+   "km": 21,
+   "seg": 5664,
+   "tempo": "1h34m24s",
+   "prova": "AP Run",
+   "data": "2026-11-08"
+  }
+ ]
 }
