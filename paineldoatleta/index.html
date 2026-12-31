@@ -52,7 +52,7 @@ footer div{max-width:1040px;margin:0 auto;padding:24px 20px 110px;display:flex;f
 .ex.on{display:inline-block}
 section.blk{padding:44px 0 0}
 .lbl{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--or2)}
-.grid2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px}
+.grid1{display:grid;grid-template-columns:minmax(0,1fr)}.grid2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px}
 .grid3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.grid3 .full{grid-column:1/-1}
 @media(max-width:860px){.grid2,.grid3{grid-template-columns:minmax(0,1fr)}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:24px;display:flex;flex-direction:column;gap:16px}
@@ -131,13 +131,10 @@ table.pv td:last-child{font-family:'JetBrains Mono',monospace;color:var(--or2)}
 </div></section>
 
 <main class="wrap2">
-<section class="blk"><div class="grid2">
+<section class="blk"><div class="grid1">
 <div class="card race" id="race"><div class="lbl">Próxima prova</div><h2 id="rn"></h2><div class="meta"><span id="rd"></span><span id="rl"></span></div>
 <div class="cd"><b id="rc"></b><span>DIAS PARA A LARGADA</span></div>
 <div><div class="prog"><i id="rp"></i></div><div class="pl"><span>BLOCO DE PREPARO</span><span>LARGADA</span></div></div></div>
-<div class="card"><div class="lbl">// Semana típica</div><div class="week" id="wk"></div>
-<div class="leg"><span><i class="tg C">C</i>CORRIDA</span><span><i class="tg B">B</i>BIKE</span><span><i class="tg H">H</i>HYROX</span><span><i class="tg T">T</i>TÊNIS</span></div>
-<p class="note" style="margin:0;font-size:14px;color:var(--mut)">Resumo da rotina, sem horários nem locais.</p></div>
 </div></section>
 
 <section class="blk"><div class="grid3">
@@ -185,7 +182,6 @@ fetch('data.json?v='+Date.now()).then(function(r){return r.json()}).then(functio
     var dias=Math.max(0,Math.ceil((t-n)/864e5));$('rc').textContent=dias;
     var pc=Math.min(100,Math.max(0,(n-s)/(t-s)*100));$('rp').style.width=pc+'%'}
   else{$('race').classList.add('hide')}
-  (D.semana||[]).forEach(function(d){var c=mk('div','day');c.appendChild(mk('em',null,d.dia));var w=mk('div');(d.mods||[]).forEach(function(m){w.appendChild(mk('span','tg '+m,m));w.appendChild(document.createElement('br'))});c.appendChild(w);$('wk').appendChild(c)});
   var M=D.mes||{};$('mr').textContent=M.rotulo?'· '+M.rotulo:'';
   [[M.km,'km de corrida'],[M.sessoes,'sessões'],[M.horas,'horas de treino'],[M.semanas_seguidas,'semanas seguidas']].forEach(function(x){var d=mk('div');d.appendChild(mk('b',null,x[0]==null?'—':x[0]));d.appendChild(mk('span',null,x[1]));$('mt').appendChild(d)});
   var V=D.volume_semanal||[],mx=Math.max.apply(null,V.concat([1]));

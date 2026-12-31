@@ -7,55 +7,6 @@
   "local": "Boulevard Shopping Belém",
   "inicio_preparo": "2026-11-02"
  },
- "semana": [
-  {
-   "dia": "SEG",
-   "mods": [
-    "B",
-    "H"
-   ]
-  },
-  {
-   "dia": "TER",
-   "mods": [
-    "C",
-    "H"
-   ]
-  },
-  {
-   "dia": "QUA",
-   "mods": [
-    "B",
-    "H"
-   ]
-  },
-  {
-   "dia": "QUI",
-   "mods": [
-    "C",
-    "H"
-   ]
-  },
-  {
-   "dia": "SEX",
-   "mods": [
-    "H"
-   ]
-  },
-  {
-   "dia": "SÁB",
-   "mods": [
-    "C",
-    "H"
-   ]
-  },
-  {
-   "dia": "DOM",
-   "mods": [
-    "C"
-   ]
-  }
- ],
  "mes": {
   "rotulo": "2027 começa em 01/01",
   "km": 0,
