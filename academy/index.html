@@ -207,8 +207,8 @@ const A=[["Fisioterapia","var(--fis)"],["Educação Física","var(--ef)"],["Nutr
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 document.getElementById("arealist").innerHTML=A.map(a=>`<li><i style="background:${a[1]}"></i>${esc(a[0])}</li>`).join("");
 document.getElementById("areas").innerHTML=A.map(a=>`<span class="chip"><i style="background:${a[1]}"></i>${esc(a[0])}</span>`).join("");
-/* Lista de espera: salva no Supabase (projeto athletica-academy, tabela lista_espera; o visitante só consegue inserir) */
-const SB="https://kkxkjqjbuytoxsehdgva.supabase.co/rest/v1/lista_espera",KEY="sb_publishable_DXXJHDPVn0UmuhlyGHovpw_u6i9lrVC";
+/* Lista de espera: salva no servidor do site (academy-api), sem Supabase */
+const SB="/academy/api/inscricao";
 document.getElementById("wlareas").innerHTML=A.map(a=>`<label class="chip"><input type="checkbox" name="areas" value="${esc(a[0])}"> ${esc(a[0])}</label>`).join("");
 const f=document.getElementById("wl"),msg=document.getElementById("msg"),go=document.getElementById("go");
 const say=(t,bad)=>{msg.textContent=t;msg.hidden=false;msg.classList.toggle("bad",!!bad)};
@@ -225,7 +225,7 @@ f.addEventListener("submit",async e=>{
   if(!body.autorizacao)return say("Marque a autorização para receber os avisos.",1);
   go.disabled=true;go.textContent="Enviando…";
   try{
-    const r=await fetch(SB,{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify(body)});
+    const r=await fetch(SB,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
     if(r.ok||r.status===409){f.querySelectorAll("label,fieldset,.row2").forEach(x=>x.hidden=true);go.hidden=true;
       say(r.status===409?"Você já está na lista de espera. Avisamos assim que as inscrições abrirem.":"Pronto, você está na lista de espera da Athletica Academy. Os temas, as datas e a abertura das inscrições chegam primeiro para você.");}
     else throw new Error(r.status);
